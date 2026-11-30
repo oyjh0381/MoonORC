@@ -183,3 +183,7 @@ Timestamp workflows can now use exact Unix microsecond conversion, checked nanos
 当前源码在 0.2.0 的标量类型交换基础上支持 TIMESTAMP 与 TIMESTAMP_INSTANT。UTC 范围内保留 Unix 秒、纳秒和 null，不用浮点表示时间。精确微秒转换、纳秒平移和半开时间区间可与按 stripe 选行、投影一起使用。
 
 四个后端各通过 67 项测试，七个示例及三组 Apache ORC 双向验证均通过。时间戳独立对照覆盖两种时间类型、精确纳秒、空值和 stripe footer 的 UTC writerTimezone。非 UTC 本地时间与嵌套容器仍列在标准类型路线中。
+
+## 验收复核（2026-11-30）
+
+本次源码在四后端各通过 67 项测试及七个示例，Apache ORC 三组独立双向验证通过。0.2.0 在空白工程运行 DECIMAL/CHAR/VARCHAR 交换通过。主分支的 TIMESTAMP／TIMESTAMP_INSTANT 与相关时间操作尚未包含于 0.2.0，最终包交付需与所使用能力对应。当前 UTC 与 flat STRUCT 边界保持见类型说明。
