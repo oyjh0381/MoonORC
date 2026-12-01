@@ -16,7 +16,7 @@ ORC 将可空的表记录拆成带类型的列流和独立 stripe，支持只解
 
 ## 环境与复现
 
-安装 [官方 MoonBit 工具链](https://docs.moonbitlang.com/en/latest/download-and-install.html)，已验证 `moonc 0.10.20`，CI 固定 compiler/core 0.10.20+65efd5b93。在本项目目录执行：
+安装 [官方 MoonBit 工具链](https://docs.moonbitlang.com/en/latest/download-and-install.html)，已验证 `moonc 1.0.0-rc1`，CI 固定 compiler/core 1.0.0-rc1+3c0520448。在本项目目录执行：
 
 ```sh
 moon version --all
@@ -187,3 +187,9 @@ Timestamp workflows can now use exact Unix microsecond conversion, checked nanos
 ## 验收复核（2026-11-30）
 
 本次源码在四后端各通过 67 项测试及七个示例，Apache ORC 三组独立双向验证通过。0.2.0 在空白工程运行 DECIMAL/CHAR/VARCHAR 交换通过。主分支的 TIMESTAMP／TIMESTAMP_INSTANT 与相关时间操作尚未包含于 0.2.0，最终包交付需与所使用能力对应。当前 UTC 与 flat STRUCT 边界保持见类型说明。
+
+压缩实现使用配套 Core 的 `moonbitlang/core/compress/flate`，该包目前为实验性 API。HDF5／ORC 的格式封装及解压预算仍由本库负责；升级工具链后须同时复核压缩往返与独立实现互操作。
+
+## 工具链复核（2026-12-01）
+
+源码与 CI 固定 compiler/Core 为 1.0.0-rc1+3c0520448，CLI 与运行器为 0.1.20261126。Native、JS、Wasm、Wasm-GC 各通过 67 项测试，严格检查、构建、示例、格式、API 和打包检查通过。压缩依赖迁移至配套 Core，保留 ORC 原始 DEFLATE 分块和输出预算；pyorc 类型与纳秒时间戳双向对照通过。 当前源码与既有发行版本的差异继续按上面的交付说明跟踪。

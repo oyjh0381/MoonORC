@@ -15,6 +15,5 @@ preferred_target = "wasm-gc"
 keywords = [ "orc", "columnar", "analytics" ]
 
 import {
-  "moonbit-community/flate@0.10.0",
   "moonbitlang/async@0.22.5",
 }

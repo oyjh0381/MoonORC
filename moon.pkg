@@ -1,5 +1,9 @@
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/encoding/utf8",
-  "moonbit-community/flate",
+  "moonbitlang/core/compress/flate",
 }
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/compress/flate" ],
+)

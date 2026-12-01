@@ -1,7 +1,6 @@
 import {
   "oyjh0381/moonorc" @orc,
   "moonbitlang/core/env",
-  "moonbitlang/async",
   "moonbitlang/async/fs",
 }
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — 2026-12-01
+
+- Pin compiler and Core to 1.0.0-rc1+3c0520448 on Linux and Windows.
+- 压缩依赖迁移至配套 Core，保留 ORC 原始 DEFLATE 分块和输出预算；pyorc 类型与纳秒时间戳双向对照通过。
+
 ## Unreleased - 2026-11-16
 
 - 标准 TIMESTAMP 与 TIMESTAMP_INSTANT

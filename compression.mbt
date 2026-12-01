@@ -45,7 +45,7 @@ fn decompress(
     let decoded = if (header & 1) == 1 {
       bytes
     } else {
-      @flate.inflate_exact(bytes, max_output=capacity) catch {
+      @flate.inflate_exact(bytes, max_output_bytes=capacity) catch {
         _ => raise Invalid("invalid/oversized compressed stream", c.pos)
       }
     }
